@@ -1,0 +1,34 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>System Methodology</h1>
+    <p>How the Non-Visual ML-Based Classroom Attention Analysis System works.</p>
+</div>
+
+<div class="about-grid">
+    <div class="about-card glass-panel">
+        <div class="about-icon">👤</div>
+        <h2>Biometric + Camera (Entry)</h2>
+        <p>Students are voluntarily authenticated and logged upon classroom entry using a hybrid biometric and camera-based validation system that guarantees spoof-proof log-ins without storing personal imagery.</p>
+    </div>
+
+    <div class="about-card glass-panel">
+        <div class="about-icon">🚪</div>
+        <h2>Biometric (Exit)</h2>
+        <p>Exit logging bypasses visual dependency by relying solely on quick biometric taps, accurately recording the duration of stay and calculating early exit statistics systematically.</p>
+    </div>
+
+    <div class="about-card glass-panel">
+        <div class="about-icon">🎙️</div>
+        <h2>Microphone-Based Noise Detection</h2>
+        <p>Ambient noise is monitored continuously to assess classroom disruption or engagement levels. ML models filter out the instructor's pitch and isolate the collective decibel footprint of the room.</p>
+    </div>
+
+    <div class="about-card glass-panel">
+        <div class="about-icon">🗣️</div>
+        <h2>Interaction via Filtered Speech</h2>
+        <p>Advanced NLP and audio filtration techniques distinguish passive noise from active student interaction. It detects question-and-answer patterns, enabling real-time interaction counts for engagement metrics.</p>
+    </div>
+</div>
+{% endblock %}

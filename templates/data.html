@@ -1,0 +1,92 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Student Records</h1>
+    <p>Raw time-series data for entry and exit.</p>
+</div>
+
+<!-- Active Session Banner -->
+<div id="session-banner" class="glass-panel" style="
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1.5rem;
+    border-left: 4px solid var(--accent-primary, #3b82f6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+">
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <span style="font-size: 1.25rem;">📅</span>
+        <div>
+            <div style="font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px;">Active Session</div>
+            <div id="session-info-text" style="font-weight: 600; font-size: 1rem; color: var(--text-main);">Loading…</div>
+        </div>
+    </div>
+    <button id="toggle-session-panel-btn" class="btn btn-secondary" style="font-size: 0.82rem; padding: 0.4rem 1rem; height: auto;">
+        ✏️ Adjust Session
+    </button>
+</div>
+
+<!-- Session Adjust Panel (hidden by default) -->
+<div id="data-session-panel" class="glass-panel" style="
+    display: none;
+    margin-bottom: 1.5rem;
+    padding: 2rem;
+    border-left: 4px solid var(--accent-secondary, #8b5cf6);
+">
+    <h2 style="margin-bottom: 0.5rem; font-size: 1.1rem;">⏱️ Adjust Session Time</h2>
+    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">
+        Change the session window and click <strong>Apply & Regenerate</strong> to rebuild the student data.
+    </p>
+    <form id="data-session-form" style="display: flex; flex-wrap: wrap; gap: 1.25rem; align-items: flex-end;">
+        <div class="form-group" style="flex: 1; min-width: 160px;">
+            <label for="data-session-start" class="form-label">Session Start Time</label>
+            <input type="time" id="data-session-start" class="form-control" required>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 160px;">
+            <label for="data-session-end" class="form-label">Session End Time</label>
+            <input type="time" id="data-session-end" class="form-control" required>
+        </div>
+        <div class="form-group" style="flex: 1; min-width: 130px;">
+            <label for="data-session-students" class="form-label">Number of Students</label>
+            <input type="number" id="data-session-students" class="form-control" min="1" max="500" placeholder="e.g. 50" required>
+        </div>
+        <div class="form-group" style="flex: 0 0 auto;">
+            <button type="submit" class="btn btn-primary" id="data-apply-session-btn" style="height: 44px; padding: 0 1.5rem;">
+                Apply &amp; Regenerate
+            </button>
+        </div>
+    </form>
+    <div id="data-session-status" style="
+        display: none;
+        margin-top: 1rem;
+        padding: 0.65rem 1rem;
+        border-radius: 8px;
+        font-size: 0.88rem;
+        font-weight: 500;
+    "></div>
+</div>
+
+<div class="table-container glass-panel">
+    <table class="data-table" id="student-table">
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Entry Time</th>
+                <th>Status</th>
+                <th>Exit Time</th>
+                <th>Exit Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Data will be populated via JS -->
+            <tr>
+                <td colspan="6" class="text-center loading-text">Loading data...</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
